@@ -6,6 +6,7 @@ import {
   getUserSnapshot,
   persistSession,
   refreshSessionFromServer,
+  sessionCookie,
   subscribeUserStorage,
 } from "@/lib/auth";
 
@@ -129,5 +130,32 @@ describe("clearAppCaches (UNIT-005)", () => {
   it("não falha sem Cache Storage", async () => {
     vi.stubGlobal("caches", undefined);
     await expect(clearAppCaches()).resolves.toBeUndefined();
+  });
+});
+
+describe("sessionCookie (segurança do deploy)", () => {
+  it("em HTTPS marca o cookie como Secure", () => {
+    expect(sessionCookie("agro_token", "tok", 60, "https:")).toBe(
+      "agro_token=tok; Path=/; Max-Age=60; SameSite=Lax; Secure",
+    );
+  });
+
+  it("em HTTP (dev local) não usa Secure, senão o navegador descarta o cookie", () => {
+    expect(sessionCookie("agro_token", "tok", 60, "http:")).toBe(
+      "agro_token=tok; Path=/; Max-Age=60; SameSite=Lax",
+    );
+  });
+
+  it("persistSession e clearSession gravam os cookies pelo protocolo da página", () => {
+    const setter = vi.spyOn(Document.prototype, "cookie", "set");
+    installMemoryStorage();
+    persistSession({ token: "tok", userResponseDTO: user });
+    clearSession();
+    const secure = window.location.protocol === "https:";
+    for (const [written] of setter.mock.calls) {
+      expect(written.endsWith("; Secure")).toBe(secure);
+    }
+    expect(setter).toHaveBeenCalledTimes(4);
+    setter.mockRestore();
   });
 });
