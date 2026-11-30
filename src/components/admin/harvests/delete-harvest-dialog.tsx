@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { AlertCircle, Loader2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Loader2 } from "lucide-react";
 
 import {
   AlertDialog,
@@ -13,7 +13,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { ApiError } from "@/lib/api";
+import { InlineAlert } from "@/components/ui/inline-alert";
+import { ApiError, apiErrorMessage } from "@/lib/api";
 import { deleteHarvest, type Harvest } from "@/lib/harvests";
 
 type Props = {
@@ -32,6 +33,14 @@ export function DeleteHarvestDialog({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // Sempre que o diálogo abre, descarta o erro e o envio da abertura anterior.
+  useEffect(() => {
+    if (!open) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setError(null);
+    setSubmitting(false);
+  }, [open]);
+
   async function handleConfirm() {
     if (!harvest) return;
     setError(null);
@@ -41,10 +50,10 @@ export function DeleteHarvestDialog({
       onDeleted();
       onOpenChange(false);
     } catch (err) {
+      // Registro já removido: recarrega a lista para refletir o estado real.
+      if (err instanceof ApiError && err.status === 404) onDeleted();
       setError(
-        err instanceof ApiError
-          ? err.message
-          : "Não foi possível excluir a safra.",
+        apiErrorMessage(err, "Não foi possível excluir a safra."),
       );
     } finally {
       setSubmitting(false);
@@ -66,13 +75,7 @@ export function DeleteHarvestDialog({
         </AlertDialogHeader>
 
         {error && (
-          <div
-            role="alert"
-            className="flex items-start gap-2 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive"
-          >
-            <AlertCircle className="mt-0.5 size-4 shrink-0" />
-            <span>{error}</span>
-          </div>
+          <InlineAlert variant="destructive">{error}</InlineAlert>
         )}
 
         <AlertDialogFooter>
