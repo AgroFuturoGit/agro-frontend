@@ -28,16 +28,32 @@ function notifyUserChanged() {
   }
 }
 
+/**
+ * Monta o cookie de sessão. Em HTTPS leva `Secure` (o token nunca trafega em
+ * texto puro); em HTTP, no dev local, fica sem, senão o navegador o descarta.
+ */
+export function sessionCookie(
+  name: string,
+  value: string,
+  maxAgeSeconds: number,
+  protocol: string,
+): string {
+  const base = `${name}=${value}; Path=/; Max-Age=${maxAgeSeconds}; SameSite=Lax`;
+  return protocol === "https:" ? `${base}; Secure` : base;
+}
+
 export function persistSession({ token, userResponseDTO }: LoginResponse) {
-  document.cookie = `${AUTH_TOKEN_COOKIE}=${token}; Path=/; Max-Age=${FOUR_HOURS_SECONDS}; SameSite=Lax`;
-  document.cookie = `${AUTH_ROLE_COOKIE}=${userResponseDTO.role}; Path=/; Max-Age=${FOUR_HOURS_SECONDS}; SameSite=Lax`;
+  const protocol = window.location.protocol;
+  document.cookie = sessionCookie(AUTH_TOKEN_COOKIE, token, FOUR_HOURS_SECONDS, protocol);
+  document.cookie = sessionCookie(AUTH_ROLE_COOKIE, userResponseDTO.role, FOUR_HOURS_SECONDS, protocol);
   localStorage.setItem(AUTH_USER_STORAGE_KEY, JSON.stringify(userResponseDTO));
   notifyUserChanged();
 }
 
 export function clearSession() {
-  document.cookie = `${AUTH_TOKEN_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`;
-  document.cookie = `${AUTH_ROLE_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`;
+  const protocol = window.location.protocol;
+  document.cookie = sessionCookie(AUTH_TOKEN_COOKIE, "", 0, protocol);
+  document.cookie = sessionCookie(AUTH_ROLE_COOKIE, "", 0, protocol);
   localStorage.removeItem(AUTH_USER_STORAGE_KEY);
   notifyUserChanged();
 }
