@@ -105,6 +105,9 @@ export function isConcurrencyConflict(err: ApiError): boolean {
 export const sessionNavigator = {
   goToLogin(from: string | null) {
     const query = from ? `?from=${encodeURIComponent(from)}` : "";
+    // Fora do React e de propósito: sessão expirada pede recarga completa
+    // para descartar o estado em memória, o que o router.push não faz.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     window.location.assign(`/login${query}`);
   },
 };

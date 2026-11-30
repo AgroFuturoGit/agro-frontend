@@ -208,8 +208,12 @@ test.describe("Relatórios — filtro de safra (FARMER)", () => {
 
     const harvestSelect = page.getByRole("combobox", { name: "Safra", exact: true });
     await expectCards(page, [CARD_A1, CARD_A2], [CARD_B1]);
+    // Uma comparação por plano a cada montagem. No `next dev` o Strict Mode
+    // monta a tela duas vezes (Next 16.4+), então a contagem exata varia;
+    // o que importa é a troca de safra abaixo não buscar de novo.
     const comparisonsBefore = calls.comparisons;
-    expect(comparisonsBefore).toBe(PLANS.length);
+    expect(comparisonsBefore).toBeGreaterThan(0);
+    expect(comparisonsBefore % PLANS.length).toBe(0);
 
     await harvestSelect.click();
     await page.getByRole("option", { name: "Todas as safras", exact: true }).click();
