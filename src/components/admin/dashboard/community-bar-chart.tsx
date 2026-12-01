@@ -37,8 +37,9 @@ export function buildCommunityChartOption(
   const bar = (name: string, color: string, pick: (c: TechnicianCommunitySummary) => number) => ({
     name,
     type: "bar",
-    barMaxWidth: 28,
-    itemStyle: { color },
+    barMaxWidth: 26,
+    barGap: "20%",
+    itemStyle: { color, borderRadius: [6, 6, 0, 0] },
     data: communities.map(pick),
   });
   return {
@@ -48,9 +49,13 @@ export function buildCommunityChartOption(
     legend: {
       data: ["Meta", "Realizado", "Pendente"],
       top: 0,
+      icon: "roundRect",
+      itemWidth: 12,
+      itemHeight: 8,
+      itemGap: 16,
       textStyle: { color: colors.text },
     },
-    grid: { left: 8, right: 16, top: 40, bottom: 8, containLabel: true },
+    grid: { left: 8, right: 16, top: 44, bottom: 8, containLabel: true },
     tooltip: {
       trigger: "axis",
       axisPointer: { type: "shadow" },
@@ -79,13 +84,14 @@ export function buildCommunityChartOption(
       data: communities.map((c) => c.communityName),
       axisLabel: { color: colors.text, interval: 0, hideOverlap: true },
       axisLine: { lineStyle: { color: colors.grid } },
+      axisTick: { show: false },
     },
     yAxis: {
       type: "value",
       name: "kg",
       nameTextStyle: { color: colors.text },
       axisLabel: { color: colors.text, formatter: formatAxisNumber },
-      splitLine: { lineStyle: { color: colors.grid } },
+      splitLine: { lineStyle: { color: colors.grid, type: "dashed" } },
     },
     series: [
       bar("Meta", colors.target, (c) => c.targetKg),

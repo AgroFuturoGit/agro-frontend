@@ -597,8 +597,18 @@ export function TechnicianDashboard() {
           {summary.communities.length > 0 && (
             <section className="flex min-w-0 flex-col gap-4" aria-labelledby="tech-communities">
               <SectionHeader id="tech-communities" title="Por comunidade" />
-              <Card className="p-6">
-                <CommunityBarChart communities={summary.communities} />
+              <Card className="flex flex-col gap-0 p-0">
+                <div className="border-b border-border/60 px-6 py-4">
+                  <p className="text-base font-semibold text-foreground-strong">
+                    Desempenho por comunidade
+                  </p>
+                  <p className="mt-0.5 text-sm text-muted-foreground">
+                    Meta prevista, volume realizado validado e pendente de validação (kg)
+                  </p>
+                </div>
+                <div className="p-6">
+                  <CommunityBarChart communities={summary.communities} />
+                </div>
               </Card>
             </section>
           )}

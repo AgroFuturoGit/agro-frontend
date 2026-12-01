@@ -40,16 +40,25 @@ export function buildCommunityTargetOption(
   ) => ({
     name,
     type: "bar",
-    barMaxWidth: 28,
-    itemStyle: { color },
+    barMaxWidth: 26,
+    barGap: "20%",
+    itemStyle: { color, borderRadius: [6, 6, 0, 0] },
     data: communities.map(pick),
   });
   return {
     animation: false,
     aria: { enabled: true, label: { description: ariaLabel } },
     textStyle: chartTextStyle(colors.text, colors.fontFamily),
-    legend: { data: ["Meta", "Colhido"], top: 0, textStyle: { color: colors.text } },
-    grid: { left: 8, right: 16, top: 40, bottom: 8, containLabel: true },
+    legend: {
+      data: ["Meta", "Colhido"],
+      top: 0,
+      icon: "roundRect",
+      itemWidth: 12,
+      itemHeight: 8,
+      itemGap: 16,
+      textStyle: { color: colors.text },
+    },
+    grid: { left: 8, right: 16, top: 44, bottom: 8, containLabel: true },
     tooltip: {
       trigger: "axis",
       axisPointer: { type: "shadow" },
@@ -78,13 +87,14 @@ export function buildCommunityTargetOption(
       data: communities.map((c) => c.communityName),
       axisLabel: { color: colors.text, interval: 0, hideOverlap: true },
       axisLine: { lineStyle: { color: colors.grid } },
+      axisTick: { show: false },
     },
     yAxis: {
       type: "value",
       name: "kg",
       nameTextStyle: { color: colors.text },
       axisLabel: { color: colors.text, formatter: formatAxisNumber },
-      splitLine: { lineStyle: { color: colors.grid } },
+      splitLine: { lineStyle: { color: colors.grid, type: "dashed" } },
     },
     series: [
       bar("Meta", colors.target, (c) => c.targetKg),

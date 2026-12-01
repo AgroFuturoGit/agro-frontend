@@ -41,6 +41,7 @@ import { ExportMenu } from "@/components/admin/dashboard/export-menu";
 import { EmptyState } from "@/components/admin/empty-state";
 import { KpiCard, KpiGrid } from "@/components/admin/kpi-card";
 import { SectionHeader } from "@/components/admin/section-header";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { InlineAlert } from "@/components/ui/inline-alert";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -133,8 +134,8 @@ function MobileCard({
   items: [string, string][];
 }) {
   return (
-    <div className="flex flex-col gap-2 rounded-lg border bg-card p-4">
-      <p className="font-medium">{title}</p>
+    <div className="flex flex-col gap-2 rounded-xl border border-border bg-card p-4">
+      <p className="font-medium text-foreground-strong">{title}</p>
       <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-sm">
         {items.map(([label, value]) => (
           <div key={label} className="flex flex-col">
@@ -488,6 +489,17 @@ export function ManagementDashboard({ role }: { role: "MANAGER" | "ADMIN" }) {
         disabled={!communitiesOrgId}
         options={[{ value: ALL, label: "Todas" }, ...communityOptions]}
       />
+      {hasFilters && (
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          onClick={clearFiltersAndFocus}
+          className="h-control px-3 text-subtle-foreground"
+        >
+          Limpar filtros
+        </Button>
+      )}
       <ExportMenu
         disabled={loading || error !== null}
         onExport={(format) => {
@@ -621,24 +633,74 @@ export function ManagementDashboard({ role }: { role: "MANAGER" | "ADMIN" }) {
             </p>
           </div>
 
+          {(summary.cropRanking.length > 0 || summary.communities.length > 0) && (
+            <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
+              {summary.cropRanking.length > 0 && (
+                <section
+                  aria-labelledby="mgmt-share"
+                  className={
+                    summary.communities.length > 0
+                      ? "flex min-w-0 flex-col xl:col-span-5"
+                      : "flex min-w-0 flex-col xl:col-span-12"
+                  }
+                >
+                  <Card className="flex h-full flex-col gap-0 p-0">
+                    <div className="border-b border-border/60 px-6 py-4">
+                      <h3
+                        id="mgmt-share"
+                        className="text-base font-semibold text-foreground-strong"
+                      >
+                        Participação por cultura
+                      </h3>
+                      <p className="mt-0.5 text-sm text-muted-foreground">
+                        Distribuição do volume colhido validado
+                      </p>
+                    </div>
+                    <div className="flex-1 p-6">
+                      <CropShareChart ranking={summary.cropRanking} />
+                    </div>
+                  </Card>
+                </section>
+              )}
+
+              {summary.communities.length > 0 && (
+                <section
+                  aria-labelledby="mgmt-communities-chart"
+                  className={
+                    summary.cropRanking.length > 0
+                      ? "flex min-w-0 flex-col xl:col-span-7"
+                      : "flex min-w-0 flex-col xl:col-span-12"
+                  }
+                >
+                  <Card className="flex h-full flex-col gap-0 p-0">
+                    <div className="border-b border-border/60 px-6 py-4">
+                      <h3
+                        id="mgmt-communities-chart"
+                        className="text-base font-semibold text-foreground-strong"
+                      >
+                        Meta × Colhido por comunidade
+                      </h3>
+                      <p className="mt-0.5 text-sm text-muted-foreground">
+                        Volume previsto comparado ao colhido validado (kg)
+                      </p>
+                    </div>
+                    <div className="flex-1 p-6">
+                      <CommunityTargetChart communities={summary.communities} />
+                    </div>
+                  </Card>
+                </section>
+              )}
+            </div>
+          )}
+
           {summary.cropRanking.length > 0 && (
-            <>
-              <Section id="mgmt-ranking" title="Ranking de culturas">
-                <CropRankingTable summary={summary} />
-              </Section>
-              <Section id="mgmt-share" title="Participação por cultura">
-                <Card className="p-6">
-                  <CropShareChart ranking={summary.cropRanking} />
-                </Card>
-              </Section>
-            </>
+            <Section id="mgmt-ranking" title="Ranking de culturas">
+              <CropRankingTable summary={summary} />
+            </Section>
           )}
 
           {summary.communities.length > 0 && (
             <Section id="mgmt-communities" title="Comparativo entre comunidades">
-              <Card className="p-6">
-                <CommunityTargetChart communities={summary.communities} />
-              </Card>
               <CommunitiesTable summary={summary} />
             </Section>
           )}

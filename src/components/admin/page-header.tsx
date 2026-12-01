@@ -67,7 +67,7 @@ export function PageHeader({
                 <h2
                   id={titleId}
                   className={cn(
-                    "text-page-title font-bold text-foreground",
+                    "text-page-title font-bold text-foreground-strong",
                     titleId && cn("rounded-sm", FOCUS_TARGET),
                   )}
                 >
