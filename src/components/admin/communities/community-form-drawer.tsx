@@ -186,9 +186,11 @@ export function CommunityFormDrawer({
       return;
     }
 
-    // Para quem não é ADMIN, a organização vem pronta do pai — sem
-    // fallback para escolha manual (decisão D3).
-    const targetOrganizationId = isAdmin
+    // A organização vem do seletor apenas quando ele está visível (ADMIN sem
+    // organização resolvida pelo pai). Nos demais casos — inclusive ADMIN
+    // dentro do contexto de uma organização — usa a recebida via prop.
+    // MANAGER nunca escolhe outra organização (decisão D3).
+    const targetOrganizationId = showOrganizationSelect
       ? values.organizationId
       : (organizationId ?? "");
     if (isCreate && !targetOrganizationId) {
