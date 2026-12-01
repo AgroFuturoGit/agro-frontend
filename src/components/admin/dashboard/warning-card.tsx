@@ -55,11 +55,16 @@ export function WarningCard({
     <Card
       data-testid="warning-card"
       data-severity={warning.severity}
-      className="gap-4 py-6"
+      className={cn(
+        "gap-4 border-l-4 py-5",
+        warning.severity === "HIGH" ? "border-l-destructive" : "border-l-warning",
+      )}
     >
       <CardHeader className="px-6">
         <div className="flex items-start justify-between gap-2">
-          <CardTitle className="text-base font-semibold">{farmer}</CardTitle>
+          <CardTitle className="text-base font-semibold text-foreground-strong">
+            {farmer}
+          </CardTitle>
           <Badge
             variant={SEVERITY_VARIANT[warning.severity]}
             icon={SEVERITY_ICON[warning.severity]}

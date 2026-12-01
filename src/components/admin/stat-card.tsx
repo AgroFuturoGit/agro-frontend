@@ -15,7 +15,7 @@ type StatCardProps = {
 };
 
 const toneClasses: Record<NonNullable<StatCardProps["tone"]>, string> = {
-  default: "text-foreground",
+  default: "text-foreground-strong",
   positive: "text-success",
   negative: "text-destructive",
 };

@@ -23,7 +23,7 @@ describe("KpiCard", () => {
 
     const value = screen.getByText("25");
     expect(value.tagName).toBe("DD");
-    expect(value).toHaveClass("text-kpi", "font-bold", "tabular-nums", "text-foreground");
+    expect(value).toHaveClass("text-kpi", "font-bold", "tabular-nums", "text-foreground-strong");
   });
 
   it("ícone é decorativo", () => {
@@ -105,7 +105,7 @@ describe("StatCard", () => {
     expect(label.tagName).toBe("DT");
     expect(label.className).not.toMatch(/uppercase/);
     const value = screen.getByText("43,98 t");
-    expect(value).toHaveClass("text-kpi", "font-bold", "tabular-nums", "text-foreground");
+    expect(value).toHaveClass("text-kpi", "font-bold", "tabular-nums", "text-foreground-strong");
     expect(label.closest("[data-slot=card]")).toHaveClass("h-full");
   });
 
@@ -165,7 +165,7 @@ describe("KpiCard/StatCard — contraste, escala e vazio (A11Y-1/5, UX-8)", () =
     const dd = screen.getByText("sem dados").closest("dd");
     expect(dd?.textContent).toContain("—");
     expect(screen.getByText("—")).toHaveAttribute("aria-hidden", "true");
-    expect(dd).toHaveClass("text-foreground");
+    expect(dd).toHaveClass("text-foreground-strong");
     expect(dd).not.toHaveClass("text-destructive");
     expect(container.querySelector("[data-slot=card]")).toHaveAttribute("data-tone", "default");
   });
