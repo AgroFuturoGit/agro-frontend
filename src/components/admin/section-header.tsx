@@ -33,7 +33,7 @@ export function SectionHeader({
         <h3
           id={id}
           className={cn(
-            "text-section-title font-bold text-foreground",
+            "text-section-title font-bold text-foreground-strong",
             id && cn("rounded-sm", FOCUS_RING_LINK),
           )}
         >
