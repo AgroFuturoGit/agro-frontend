@@ -153,6 +153,24 @@ describe("CommunityFormDrawer — submit de sucesso (gaps QA #4)", () => {
     expect(screen.queryByRole("alert")).toBeNull();
   });
 
+  it("ADMIN dentro de uma organização usa o organizationId recebido (sem seletor)", async () => {
+    vi.mocked(createCommunity).mockResolvedValue(COMMUNITY);
+    renderDialog({ role: "ADMIN", organizationId: "org-1" });
+
+    expect(screen.queryByLabelText("Organização")).toBeNull();
+    fireEvent.change(await screen.findByLabelText("Nome da comunidade"), {
+      target: { value: "Comunidade Nova" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Salvar" }));
+
+    await waitFor(() =>
+      expect(createCommunity).toHaveBeenCalledWith("org-1", {
+        name: "Comunidade Nova",
+      }),
+    );
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
   it("edição com nome válido chama updateCommunity(id, { name })", async () => {
     vi.mocked(updateCommunity).mockResolvedValue({
       ...COMMUNITY,
