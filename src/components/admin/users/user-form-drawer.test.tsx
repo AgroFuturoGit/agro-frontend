@@ -278,6 +278,23 @@ describe("UserFormDrawer — criação por perfil (BR-007/BR-008)", () => {
     expect(await screen.findByText("Informe o número do registro")).toBeTruthy();
     expect(createTechnician).not.toHaveBeenCalled();
   });
+
+  it("Tipo de registro lista apenas CREA, CFT e CFTA (sem 'Não informar')", async () => {
+    render(
+      <UserFormDrawer mode="create" open onOpenChange={() => {}} onSaved={() => {}} />,
+    );
+
+    await pickRole("Técnico");
+    const trigger = await screen.findByLabelText("Tipo de registro");
+    expect(trigger.textContent).toContain("Selecione o tipo de registro");
+
+    trigger.focus();
+    fireEvent.keyDown(trigger, { key: "ArrowDown" });
+    fireEvent.keyUp(trigger, { key: "ArrowDown" });
+
+    const options = await screen.findAllByRole("option");
+    expect(options.map((o) => o.textContent)).toEqual(["CREA", "CFT", "CFTA"]);
+  });
 });
 
 describe("UserFormDrawer — modo edit", () => {
