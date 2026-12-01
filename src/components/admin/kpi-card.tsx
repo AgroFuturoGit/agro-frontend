@@ -46,15 +46,15 @@ export function KpiCard({
     return (
       <Card
         aria-busy="true"
-        className={cn("gap-0 p-6", className)}
+        className={cn("gap-0 p-4 sm:p-5", className)}
         variant={highlight ? "highlight" : "default"}
       >
-        <div className="flex items-start justify-between gap-2">
-          <Skeleton className="h-6 w-28" />
-          {Icon ? <Skeleton className="size-4" /> : null}
+        <div className="flex items-start justify-between gap-3">
+          <Skeleton className="h-5 w-28" />
+          {Icon ? <Skeleton className="size-8 rounded-lg" /> : null}
         </div>
-        <Skeleton className="mt-2 h-8 w-20" />
-        {reserveHint ? <Skeleton className="mt-1 h-6 w-32" /> : null}
+        <Skeleton className="mt-3 h-8 w-24" />
+        {reserveHint ? <Skeleton className="mt-1.5 h-5 w-32" /> : null}
         <span className="sr-only">Carregando {label}</span>
       </Card>
     );
@@ -62,26 +62,36 @@ export function KpiCard({
 
   return (
     <Card
-      className={cn("gap-0 p-6", className)}
+      className={cn("gap-0 p-4 sm:p-5", className)}
       variant={highlight ? "highlight" : "default"}
     >
       <dl className="flex flex-col">
         <dt
           className={cn(
-            "flex items-start justify-between gap-2 text-base",
+            "flex items-start justify-between gap-3 text-base font-medium",
             secondaryText,
           )}
         >
           {label}
           {Icon ? (
-            <Icon aria-hidden="true" className="mt-1 size-4 shrink-0" />
+            <span
+              aria-hidden="true"
+              className={cn(
+                "grid size-8 shrink-0 place-items-center rounded-lg",
+                highlight
+                  ? "bg-primary/15 text-primary"
+                  : "bg-muted/80 text-muted-foreground",
+              )}
+            >
+              <Icon aria-hidden="true" className="size-4" />
+            </span>
           ) : null}
         </dt>
-        <dd className="mt-2 text-kpi font-bold text-foreground tabular-nums">
+        <dd className="mt-3 text-kpi font-bold text-foreground-strong tabular-nums">
           {isEmptyValue(value) ? <EmptyValue /> : value}
         </dd>
         {hint ? (
-          <dd className={cn("mt-1 text-base", secondaryText)}>{hint}</dd>
+          <dd className={cn("mt-1.5 text-base", secondaryText)}>{hint}</dd>
         ) : null}
       </dl>
     </Card>

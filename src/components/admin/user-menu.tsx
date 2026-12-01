@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { LogOut } from "lucide-react";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -20,7 +21,15 @@ import {
   clearSession,
   getUserSnapshot,
   subscribeUserStorage,
+  type Role,
 } from "@/lib/auth";
+
+const ROLE_LABELS: Record<Role, string> = {
+  ADMIN: "Administrador",
+  MANAGER: "Gestor",
+  TECHNICIAN: "Técnico",
+  FARMER: "Agricultor",
+};
 
 function getServerUserSnapshot() {
   return null;
@@ -67,15 +76,33 @@ export function UserMenu() {
             <span className="hidden text-sm font-medium sm:inline">
               {user?.fullName ?? "Carregando…"}
             </span>
+            {user ? (
+              <Badge
+                variant="outline"
+                className="hidden h-5 px-2 text-caption font-medium text-subtle-foreground md:inline-flex"
+              >
+                {ROLE_LABELS[user.role]}
+              </Badge>
+            ) : null}
           </Button>
         }
       />
       <DropdownMenuContent align="end" className="min-w-56">
         <DropdownMenuGroup>
           <DropdownMenuLabel>
-            <p className="text-sm font-medium text-foreground">
-              {user?.fullName ?? "Carregando…"}
-            </p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-sm font-medium text-foreground-strong">
+                {user?.fullName ?? "Carregando…"}
+              </p>
+              {user ? (
+                <Badge
+                  variant="outline"
+                  className="h-5 px-2 text-caption font-medium text-subtle-foreground"
+                >
+                  {ROLE_LABELS[user.role]}
+                </Badge>
+              ) : null}
+            </div>
             <p className="text-xs text-muted-foreground">{user?.email ?? ""}</p>
           </DropdownMenuLabel>
         </DropdownMenuGroup>

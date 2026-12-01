@@ -52,12 +52,15 @@ export function buildCropShareOption(
     color: colors.palette,
     textStyle: chartTextStyle(colors.text, colors.fontFamily),
     legend: {
-      type: "scroll",
-      orient: "vertical",
-      right: 0,
-      top: "middle",
+      type: "plain",
+      orient: "horizontal",
+      bottom: 0,
+      left: "center",
+      icon: "circle",
+      itemWidth: 10,
+      itemHeight: 10,
+      itemGap: 12,
       textStyle: { color: colors.text },
-      pageTextStyle: { color: colors.text },
     },
     tooltip: {
       trigger: "item",
@@ -80,10 +83,14 @@ export function buildCropShareOption(
     series: [
       {
         type: "pie",
-        radius: ["45%", "72%"],
-        center: ["38%", "50%"],
+        radius: ["46%", "72%"],
+        center: ["50%", "38%"],
         label: { show: false },
-        itemStyle: { borderColor: colors.background, borderWidth: 2 },
+        itemStyle: {
+          borderColor: colors.background,
+          borderWidth: 3,
+          borderRadius: 6,
+        },
         data: items.map((r) => ({ name: cropLabel(r), value: r.productionSharePct })),
       },
     ],

@@ -43,4 +43,23 @@ describe("UserMenu — nome do gatilho (A11Y-11)", () => {
 
     expect(screen.getByRole("button", { name: "Menu do usuário" })).toBeInTheDocument();
   });
+
+  it.each<[auth.Role, string]>([
+    ["ADMIN", "Administrador"],
+    ["MANAGER", "Gestor"],
+    ["TECHNICIAN", "Técnico"],
+    ["FARMER", "Agricultor"],
+  ])("exibe o badge do papel %s no gatilho", (role, expectedLabel) => {
+    mockUser({
+      id: "1",
+      fullName: "Usuário Teste",
+      email: "u@agro.com",
+      cpf: "00000000000",
+      role,
+      dateOfBirth: null,
+    });
+    render(<UserMenu />);
+
+    expect(screen.getByText(expectedLabel)).toBeInTheDocument();
+  });
 });

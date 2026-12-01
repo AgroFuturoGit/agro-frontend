@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Sprout } from "lucide-react";
 
+import { AdminHeaderTitle } from "@/components/admin/admin-header-title";
 import { SessionRefresher } from "@/components/admin/session-refresher";
 import { SidebarNav } from "@/components/admin/sidebar-nav";
 import { UserMenu } from "@/components/admin/user-menu";
@@ -68,9 +69,7 @@ export default function AdminLayout({
           >
             <header className="flex h-16 shrink-0 items-center gap-2 border-b border-border bg-header px-4 text-header-foreground md:h-(--header-height) md:px-6 lg:px-(--page-padding-x)">
               <SidebarTrigger className="-ml-1.5 size-control [&_svg:not([class*='size-'])]:size-6" />
-              <h1 className="min-w-0 truncate text-lg font-semibold md:text-2xl">
-                Painel administrativo
-              </h1>
+              <AdminHeaderTitle />
               <div className="ml-auto shrink-0">
                 <UserMenu />
               </div>
