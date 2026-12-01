@@ -445,11 +445,11 @@ export function UserFormDrawer({
                 <div className="flex flex-col gap-2">
                   <Label htmlFor="registrationType">Tipo de registro</Label>
                   <Select
-                    value={values.registrationType || "NONE"}
+                    value={values.registrationType || null}
                     onValueChange={(v) =>
                       choose(
                         "registrationType",
-                        v === "NONE" ? "" : (v as TechnicianRegistrationType),
+                        (v ?? "") as TechnicianRegistrationType | "",
                       )
                     }
                     disabled={submitting}
@@ -460,12 +460,11 @@ export function UserFormDrawer({
                       aria-invalid={Boolean(fieldErrors.registrationType)}
                       aria-describedby={describedBy("registrationType")}
                     >
-                      <SelectValue placeholder="Não informar">
-                        {(v) => (v && v !== "NONE" ? v : "Não informar")}
+                      <SelectValue placeholder="Selecione o tipo de registro">
+                        {(v) => (v ? v : "Selecione o tipo de registro")}
                       </SelectValue>
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="NONE">Não informar</SelectItem>
                       {TECHNICIAN_REGISTRATION_TYPES.map((type) => (
                         <SelectItem key={type} value={type}>
                           {type}
